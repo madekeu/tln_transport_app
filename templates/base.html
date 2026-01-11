@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang-"fr">
+    <head>
+        <meta charset="utf-8">
+        {% load static %}
+        <link rel="stylesheet" href= "/static/css/style.css" />
+        <title> TLN Transport - {% block title %} Bienvenue {% endblock %} </title>
+    </head>
+    <body>      
+        <div id="back-green">
+            <div id="back-yellow">
+                <div id="back-blu">
+                    <div id="back-blank">
+                        <div id="entete">
+                            <table>
+                                <tr>
+                                    <td>
+                                        <img id="logoLeft" src="./static/img/logo_reduit.jpg" alt="" width="120"height="80" />
+                                    </td>
+                                    <td align="center">
+                                    <marquee behavior="alternate" width="50%">
+                                        <h3>TLN Transport en construction :)</h3>
+                                    </marquee>
+                                    </td>
+                                    <td>
+                                        <a href="accueil"><button type "button" style="border: 5px solid green;border-radius:30px;width:130px;height:45px" > Accueil</a></button>
+                                    </td>
+                                </tr>
+                            </table>
+                            
+                         </div>
+                         <div id="menu">
+                               <center>
+                               <table >
+                                     <tr >
+                                        <td><a href="accueil"><button type "button" style="border: 5px solid green;border-radius:30px;width:130px;height:45px" > Accueil</a></button></td>
+                                     </tr>                                     
+                               </table>
+                               </center>
+                         </div>
+                         <div id="contenu">
+                             <br />
+                             <center>
+                                 {% block contentPoverbe %}{% endblock %}
+                                 {% block headerAbonne %}{% endblock %}
+                              </center>
+                             <br /> <center>{% block content %}{% endblock %}</center>
+                         </div>
+                         <div id="pied">
+                             {% block piedPage %}{% endblock %} <br />
+                             @copyrights Ulrich Thibaut MOUKOUMBI MADEKE
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+	</body>
+</html>
