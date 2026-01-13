@@ -126,7 +126,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static')   
+    os.path.join(BASE_DIR, 'static'),  
 ]
 
 
@@ -135,6 +135,7 @@ STATICFILES_DIRS = [
 # https://docs.djangoproject.com/en/4.1/ref/settings/#default-auto-field
 
 #template location definition
-TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'templates')]
+TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'templates'),
+                        ]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

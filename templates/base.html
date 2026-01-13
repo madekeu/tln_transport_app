@@ -1,59 +1,274 @@
+{% load static %}
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
 <html lang-"fr">
     <head>
         <meta charset="utf-8">
-        {% load static %}
-        <link rel="stylesheet" href= "/static/css/style.css" />
+        <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
         <title> TLN Transport - {% block title %} Bienvenue {% endblock %} </title>
+        <style>
+            html{
+				background-color: 	#C0C0C0;
+				height:100%;
+			}
+			
+			body,td,th {
+				font-family: Trebuchet MS, Arial, Helvetica, sans-serif;
+				color: #666;
+				font-size: 12px;
+				height:100%;
+				line-height:13pt;
+			}
+			
+			body {
+				margin-left: 10%;
+				margin-top: 0%;
+				margin-right: 10%;
+				margin-bottom: 0%;
+				height:100%;
+				background-position:top;
+				background-repeat:no-repeat;
+				background-color:#f7f5e7;
+				min-width:10%;
+				height: auto;
+				border-radius: 10px;
+			}
+			
+		    div#contenuGlobal{
+			    display: flex;
+			    justify-content: center;
+			    align-items: center;
+			}
+			
+			div#entete {
+			    width:95%;
+			    height:60px;
+			    background-color:white;
+			    border-radius: 10px;
+			    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+			    padding: 20px;
+			}
+			
+			div#contenu-droit {
+			    float:left;
+			    width:50%;
+			    background-color:white;
+			    border-radius: 10px;
+			    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+			    padding: 20px;
+			 }
+			
+			div#contenu-gauche {
+			    float:left;
+			    width:50%;
+			    background-color:white;
+			    border-radius: 10px;
+			    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+			    padding: 20px;
+			}
+			
+			div#piedpage {
+			    clear:both;
+			    width:90%;
+			    height:50px;
+			    background-color:white;
+			    border-radius: 10px;
+			    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+			    padding: 7px;
+			}
+			logoLeft{
+				margin:3px;
+				float:left;
+			 } 
+			
+			.navbar {
+			    background-color: #f7f5e7;
+			    margin: 0 auto;
+			    max-width: 1600px;
+			    width: 100%;
+			    border-radius: 10px;
+			}
+			 
+			.main-navigation {
+			    clear: both;
+			    margin: 0 auto;
+			    max-width: 1080px;
+			    min-height: 45px;
+			    position: relative;
+			}
+			 
+			ul.nav-menu,
+			div.nav-menu > ul {
+			    margin: 0;
+			    padding: 0 40px 0 0;
+			}
+			 
+			.nav-menu li {
+			    display: inline-block;
+			    position: relative;
+			}
+			 
+			.nav-menu li a {
+			    color: #141412;
+			    display: block;
+			    font-size: 15px;
+			    line-height: 1;
+			    padding: 15px 20px;
+			    text-decoration: none;
+			}
+			 
+			.nav-menu li:hover > a,
+			.nav-menu li a:hover,
+			.nav-menu li:focus > a,
+			.nav-menu li a:focus {
+			    background-color: #220e10;
+			    color: #fff;
+			}
+			 
+			.nav-menu .children {
+			    background-color: #220e10;
+			    border: 2px solid #f7f5e7;
+			    border-top: 0;
+			    padding: 0;
+			    position: absolute;
+			    left: -2px;
+			    z-index: 99999;
+			    height: 1px;
+			    width: 1px;
+			    overflow: hidden;
+			    clip: rect(1px, 1px, 1px, 1px);
+			}
+			 
+			ul.nav-menu ul a,
+			.nav-menu ul ul a {
+			    color: #fff;
+			    margin: 0;
+			    width: 200px;
+			}
+			 
+			ul.nav-menu ul a:hover,
+			.nav-menu ul ul a:hover,
+			ul.nav-menu ul a:focus,
+			.nav-menu ul ul a:focus {
+			    background-color: #db572f;
+			}
+			 
+			ul.nav-menu li:hover > ul,
+			.nav-menu ul li:hover > ul,
+			ul.nav-menu .focus > ul,
+			.nav-menu .focus > ul {
+			    clip: inherit;
+			    overflow: inherit;
+			    height: inherit;
+			    width: inherit;
+			}
+			
+		.morph img {
+			  width: 200px;
+			  height: 150px;
+			  -webkit-filter: grayscale(0) blur(0px);
+			  filter: grayscale(0) blur(0px);
+			  -webkit-transition: all 0.5s ease;
+			  transition: all 0.5s ease;
+			}
+		.conteneur{
+		    max-width: 576px;
+		    margin: 50px auto;
+		}
+		.d2{
+		    width: 100%;
+		    height: 0px;
+		    padding-top: 75%;
+		    box-shadow: 0px 0px 10px #777;
+		    background-color: #EDEDED;
+		    background-size: contain;
+		    animation: fondu 8s ease-in-out infinite both;
+		}
+		.d1:hover, .d2:hover{
+		    animation-play-state: paused;
+		}
+		@keyframes fondu{
+		    11.11%{background-image: url({% static 'img/logo_reduit.jpg' %});}
+		    33.33%{background-image: url({% static 'img/img-contenu-gauche1.jpg' %});}
+		    66.67%{background-image: url("https://www.pierre-giraud.com/wp-content/uploads/2019/07/diapo3.png");}
+		    100%{background-image: url("https://www.pierre-giraud.com/wp-content/uploads/2019/07/diapo1.png");}
+		}
+		
+	</style>
     </head>
-    <body>      
-        <div id="back-green">
-            <div id="back-yellow">
-                <div id="back-blu">
-                    <div id="back-blank">
-                        <div id="entete">
-                            <table>
-                                <tr>
-                                    <td>
-                                        <img id="logoLeft" src="./static/img/logo_reduit.jpg" alt="" width="120"height="80" />
-                                    </td>
-                                    <td align="center">
-                                    <marquee behavior="alternate" width="50%">
-                                        <h3>TLN Transport en construction :)</h3>
-                                    </marquee>
-                                    </td>
-                                    <td>
-                                        <a href="accueil"><button type "button" style="border: 5px solid green;border-radius:30px;width:130px;height:45px" > Accueil</a></button>
-                                    </td>
-                                </tr>
-                            </table>
-                            
-                         </div>
-                         <div id="menu">
-                               <center>
-                               <table >
-                                     <tr >
-                                        <td><a href="accueil"><button type "button" style="border: 5px solid green;border-radius:30px;width:130px;height:45px" > Accueil</a></button></td>
-                                     </tr>                                     
-                               </table>
-                               </center>
-                         </div>
-                         <div id="contenu">
-                             <br />
-                             <center>
-                                 {% block contentPoverbe %}{% endblock %}
-                                 {% block headerAbonne %}{% endblock %}
-                              </center>
-                             <br /> <center>{% block content %}{% endblock %}</center>
-                         </div>
-                         <div id="pied">
-                             {% block piedPage %}{% endblock %} <br />
-                             @copyrights Ulrich Thibaut MOUKOUMBI MADEKE
-                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-      </div>
+    <body>     
+    	<center>
+	 		<div id="entete">
+	 			<table>
+	 				<tr>
+	 					<td>
+	 						<img id="logoLeft" src={% static 'img/logo_reduit.jpg' %} alt="" width="85"height="65" />
+	 					</td>
+	 					<td>	 					
+		 					<div class="navbar">
+							    <nav class="main-navigation">
+							        <div class="nav-menu">
+							            <ul>
+							                <li><a href="#">Qui sommes nous ?</a></li>
+							                <li>
+							                    <a href="#">Devis / Tarif</a>
+							                    <ul class='children'>
+							                        <li><a href="#">Réaliser un Devis</a></li>
+							                        <li><a href="#">Formule Standard</a></li>
+							                        <li><a href="#">Formule Stabndard Plus</a></li>
+							                        <li><a href="#">Formule Premium</a></li>
+							                        <li><a href="#">Formule Premium Plus</a></li>
+							                    </ul>
+							                </li>
+							                <li><a href="#">Galerie Photos</a></li>
+							                <li><a href="#">Avis</a></li>							                
+							                <li>
+							                    <a href="#">Nous contacter</a>
+							                    <ul class='children'>
+							                        <li><a href="#">Via le formulaire</a></li>
+							                    </ul>
+							                </li>
+							                <li><a href="#">Se connecter</a></li>
+							            </ul>
+							        </div>
+							    </nav><!-- #site-navigation -->
+							</div><!-- #navbar -->
+	 					
+	 					</td>
+	 			</table>		 			 
+					
+				{% block entete 	 %} {% endblock %}
+				        
+	 		</div>
+		</center>
+			<div id="contenuGlobal">
+				<div id="contenu-gauche">
+				    <div class="conteneur">
+						  <div class="d2"></div>
+						</div>
+				    {% block content_gauche %}{% endblock %}
+				</div>
+				<div id="contenu-droit">
+					{% block content_droit %}  {% endblock %}
+			           <br />
+			           <h1>Formulaire de Devis en cours de construction</h1>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+			           <br /><h2> En construction </</h2>
+						
+				</div>
+			</div>
+		<center>
+			<div id="piedpage">
+				{% block piedPage %}{% endblock %} <br />
+				@copyrights Ulrich Thibaut MOUKOUMBI MADEKE
+			</div>
+		</center>
 	</body>
 </html>

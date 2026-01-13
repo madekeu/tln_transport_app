@@ -1,218 +1,47 @@
 @charset "UTF-8";
 /* CSS Document */
 
-#inside-content-wrap{
-	overflow: hidden;
+div#contenuGlobal{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-body,td,th {
-	font-family: Trebuchet MS, Arial, Helvetica, sans-serif;
-	color: #666;
-	font-size: 12px;
-	height:100%;
-	line-height:13pt;
+div#entete {
+    width:90%;
+    height:50px;
+    background-color:#00CCFF;
+    border-radius: 10px;
+    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+    padding: 20px;
 }
 
-html{
-	background-color: 	#C0C0C0;
-	height:100%;
-	
+div#contenu-droit {
+    float:left;
+    width:45%;
+    height:370px;
+    background-color:#FFCC00;
+    border-radius: 10px;
+    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+    padding: 15px;
+ }
+
+div#contenu-gauche {
+    float:left;
+    width:45%;
+    height:370px;
+    background-color:#FF6699;
+    border-radius: 10px;
+    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+    padding: 15px;
 }
 
-body {
-	margin-left: 10%;
-	margin-top: 0%;
-	margin-right: 10%;
-	margin-bottom: 0%;
-	height:100%;
-	background-position:top;
-	background-repeat:no-repeat;
-	background-color:#DCDCDC;
-	min-width:20%;
-	height: auto;
+div#piedpage {
+    clear:both;
+    width:90%;
+    height:50px;
+    background-color:#33FF99;
+    border-radius: 10px;
+    box-shadow: 6px 6px 25px rgba(0, 0, 0, 0.5);
+    padding: 7px;
 }
-
-#back-green { /* Bloc de fond de page vert */
-	  position: absolute;
-	  clear:both;
-	  margin-left: 6%;
-	  margin-right: 6%;
-	  width: 65%;   /* == 200px */
-	  height: 90%;  /* == 40px */
-	  background: #3B782F;
-	  border: 7px solid green;
-	  border-radius:7px;
-	  height: auto;
-	 }
- 
-
-#back-yellow { /* Bloc de fond de page jaune */
-  clear:both;
-  width: 100%;
-  height: 100%;
-  background: #FFFF00;
-  border: 7px solid yellow;
-  border-radius:7px;
-  height: auto;
- }
- 
-#back-blu { /* Bloc de fond de page bleu */
-  clear:both;
-  width: 100%;
-  height: 100%;
-  background: #FFFFFF;
-  border: 7px solid blue;
-  border-radius:7px;
- }
-
-#entete {  /* Bloc de l'en-tête */
-  margin:0.5%;
-  height:16%;
-  border: 1px solid blue;
- }
-#entete p {
-  margin:0 0 0 1em; /* Marge gauche de 1em */
- }
-
-#menu { /* Bloc du menu */
-  float:top;
-  margin: 0.5%;
-  margin-left:0.5%;
- height:55px;
- border: 1px solid blue;
- }
-	
-#menu p {
- margin:0 0 0 1em; /* Marge gauche de 1em */
- }
-
-#menu a {
- font-family:verdana;
- font-size:16px;
- text-decoration:none;
- }
-#menu a:hover {
- font-family:verdana;
- font-size:16px;
- color:green;
- text-decoration:underline;
- } 
-			
-#menu li {
- line-height:3em; /* Pour définir l'espace entre les options */
- list-style-type:none; /* Aucune puce */
- } 
-					
-#menu ul {
- padding:0;
- margin:0;
- list-style-type:none;
- float:center;
- }
-#menu li {
- float:left; /*pour IE*/
- border-left:1px solid black;
- }
-#menu ul li a {
- display:block;
- float:left;   
- width:100px;
- line-height:50px; /*hauteur de l'image de fond*/
- color:#DCDCDC;
- text-decoration:none;
- text-align:center;
- }
-#menu ul li a:hover {
- color:white;
- }  
-			
-#contenu { /* Bloc du contenu */
- margin:0.5%;
- margin-left:0.5%;
- height:63%;
- border: 1px solid blue;
- }
-
-#contenu p {
- margin:0 0 0 1em;  /* Marge gauche de 1em */
- }
-
-#pied { /* Bloc du pied de page */
- clear:both;
- margin:0.5%;
- height:10%;
- border: 1px solid purple;
- }
-			
-#pied p {
- margin:0 0 0 1em; /* Marge gauche de 1em */
- }
-			
-logoLeft{
- margin:3px;
- float:left;
- } 
-			 
-#logoRight{
- margin:3px;
- float:right;
- }	     
- 
- #logocenter{
- margin:0px;
- float:center;
- }
-		
-#nav {
-	padding: 0; margin: 0;
-	text-align: center; /* centrer le texte */
-}
-
-.vertical-menu {
-width: 150px;
-height: 300px;
-overflow-y: auto;
-}
-
-.vertical-menu a {
-background-color: #eee;
-color: black;
-display: block;
-padding: 12px;
-text-decoration: none;
-}
-
-.vertical-menu a:hover {
-background-color: #ccc;
-}
-
-.vertical-menu a.active {
-background-color: #4CAF50;
-color: white;
-}
-
-.vertical-menu a.gestionLangue {
-background-color: #FFFF00;
-color: white;
-}
-
-.center-content {
-background-color: #eee;
-color: black;
-display: block;
-text-decoration: none;
-}
-
-.tableau {display: table;border-spacing: 0.5rem;border-collapse: collapse;}
-.cellule {display: table-cell;padding: 0.5rem; border: 1px solid #999;}
-.ligne {display: table-row;}
-/* Quelques sélecteurs */
-.ligne:nth-child(odd) {background: #e5f1f4;}
-.ligne:nth-child(even) {background: #f8fbfc;}
-.ligne:hover {background: #ecfbd4;cursor:pointer;} 
-.col {display: table-column;}
-.corp {display: table-row-group}
-.colgroupe {display: table-column-group;}
-.pied {display: table-footer-group;font-weight:bold;background-color:#eee;}
-.tete {background-color:#4a98af;color:#ffffff;display: table-header-group;font-weight:bold;text-align:center;}
-.legende {display: table-caption;caption-side: top;background-color:#eee;}

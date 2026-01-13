@@ -12,10 +12,7 @@ from _ast import Try
 ##################################################################
 def accueil(request):
     
-    langue = 'Test'
-    
     welcom = 'Bienvenue (Français)'
         
     return render(request, 'accueil.html',
-                  {'langue': langue,
-                   'welcom': welcom,} )
+                  {'welcom': welcom,} )
