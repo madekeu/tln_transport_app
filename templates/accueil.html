@@ -1,123 +1,103 @@
 {% extends "base.html" %}
 
 {% block title %}Accueil{% endblock %}
+{% block entete %}
+	<marquee
+	  direction="down"
+	  width="90%"
+	  height="70px"
+	  behavior="alternate"
+	  class="outlined">
+	  <marquee behavior="alternate"><h4>TLN Transport , "Vos affaires, notre priorité"</h4></marquee>
+	</marquee>
+{% endblock %}
 {% block content_droit %}
 	
-	<div class="devis-box">
-	<h2>Simulez votre démenagement</h2>
-		<form action="DevisTmp" method="get">
-		    {% csrf_token %}
-		    {% if error %}
-		    <p class='error'>{{ error }}</p>
-		    {% endif %}
-		    {{ form.as_p }}
-		    <table>
-	        <tr>
-	            <td>
-	            	<h4>Départ : </h4>
-	            </td>
-	            <td>
-	            	
-	            	<input type="text" id="adresseDepart" value=" " name = "adresseDepart"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Arrivée : </h4>
-	            </td>
-	            <td>
-	            	<input type="text" id="adresseDestination" value=" " name = "adresseDepart"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Type d'habitation : </h4>
-	            </td>
-	            <td>
-	            	<input type="text" id="TypeHabitation" value=" " name = "TypeHabitation"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Superficie (m2): </h4>
-	            </td>
-	            <td>
-	            	<input type="number" id="superficie" value=" " name = "superficie"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Nombre de pièce(s): </h4>
-	            </td>
-	            <td>
-	            	<input type="number" id="nbrPieces" value=" " name = "nbrPieces"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Accéssibilité : </h4>
-	            </td>
-	            <td>
-	            	<input type="text" id="accessibilite" value=" " name = "accessibilite"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Date souhaitée : </h4>
-	            </td>
-	            <td>
-	            	<input type="date" id="dateSouhaite" value=" " name = "dateSouhaite"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Option(s) souhaitée(s) : </h4>
-	            </td>
-	            <td>
-	            	<table>
-	            	    <tr>
-				            <td>
-				            	Chargement / Déchargement :
-				            </td>
-				            <td>
-				            	<input type="checkbox" id="optChargDecharg" value="1" name = "optChargDecharg"  size="20" checked />
-				            </td>
-			            </tr>
-			            <tr>
-				            <td>
-				            	Transport :
-				            </td>
-				            <td>
-				            	<input type="checkbox" id="optTransport" value=" " name = "optTransport"  size="20"/>
-				            </td>
-			            </tr>
-			            <tr>
-				            <td>
-				            	Fournitures (Cartons etc...) :
-				            </td>
-				            <td>
-				            	<input type="checkbox" id="optFourniture" value=" " name = "optFourniture"  size="20"/>
-				            </td>
-			            </tr>
-			        </table>
-		      </td>
-	        </tr>
-	        <tr>
-	            <td>
-	            	<h4>Adresse Email : </h4>
-	            </td>
-	            <td>
-	            	<input type="email" id="dateSouhaite" value=" " name = "dateSouhaite"  size="20"/>
-	            </td>
-	        </tr>
-	        <tr>
-	        	<td></td>
-	        	<td><input type="submit" value="Gener le devis" /></td>
-	        </tr>
-	    </table>
-	    <br />
-	    </form>
-	    
-	 </div>
+	<h1>Simulez votre démenagement</h1>
+	<form action="DevisTmp" method="get" >
+	    {% csrf_token %}
+	    {% if error %}
+	    <p class='error'>{{ error }}</p>
+	    {% endif %}
+	    {{ form.as_p }}
+	    <table>
+        <tr>
+            <td>
+            	<h4>Départ : </h4>
+            	<input type="text" id="adresseDepart" value=" " name = "adresseDepart"  size="20"/>
+            	
+            </td>
+            <td>
+                <h4>Arrivée : </h4>
+            	<input type="text" id="adresseDestination" value=" " name = "adresseDepart"  size="20"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            	<h4>Type d'habitation : </h4>
+            	<input type="text" id="TypeHabitation" value=" " name = "TypeHabitation"  size="20"/>
+            </td>
+            <td>
+            	<h4>Superficie (m2): </h4>
+            	<input type="number" id="superficie" value=" " name = "superficie"  size="20"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            	<h4>Nombre de pièce(s): </h4>
+            	<input type="number" id="nbrPieces" value=" " name = "nbrPieces"  size="20"/>
+            </td>
+            <td>
+            	<h4>Accéssibilité : </h4>
+            	<input type="text" id="accessibilite" value=" " name = "accessibilite"  size="20"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            	<h4>Date souhaitée : </h4>
+            	<input type="date" id="dateSouhaite" value=" " name = "dateSouhaite"  size="20"/>
+            </td>
+            <td>
+            	<h4>Adresse Email : </h4>
+            	<input type="email" id="dateSouhaite" value=" " name = "dateSouhaite"  size="20"/>
+            </td>
+        </tr>
+        <tr>
+            <td>
+            	<h4>Option(s) souhaitée(s) : </h4>
+            	<table>
+            	    <tr>
+			            <td>
+			            	Chargement / Déchargement :
+			            </td>
+			            <td>
+			            	<input type="checkbox" id="optChargDecharg" value="1" name = "optChargDecharg"  size="20" checked />
+			            </td>
+		            </tr>
+		            <tr>
+			            <td>
+			            	Transport :
+			            </td>
+			            <td>
+			            	<input type="checkbox" id="optTransport" value=" " name = "optTransport"  size="20"/>
+			            </td>
+		            </tr>
+		            <tr>
+			            <td>
+			            	Fournitures (Cartons etc...) :
+			            </td>
+			            <td>
+			            	<input type="checkbox" id="optFourniture" value=" " name = "optFourniture"  size="20"/>
+			            </td>
+		            </tr>
+		        </table>
+            </td>
+            <td>
+            	<input type="submit" value="Gener le devis" />
+            </td>
+        </tr>
+    </table>
+    <br />
+    </form>
     
 {% endblock %}
