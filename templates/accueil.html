@@ -2,6 +2,30 @@
 
 {% block title %}Accueil{% endblock %}
 {% block content_droit %}
-	<br /> <h1>Bienvenue à la page d'accueil</h1>
-	<br /><h2>Formulaire de Devis en cours de construction</h2>
+	<br /><h1>Simulez votre démenagement</h1>
+	
+	<form class="prose flex flex--column" action="DevisTmp" method="get">
+	    {% csrf_token %}
+	    {% if error %}
+	    <p class='error'>{{ error }}</p>
+	    {% endif %}
+	    {{ form.as_p }}
+	    <table>
+	    <tr>
+	    	<td>
+	    	    
+    			
+    
+	    	</td>
+	    </tr>
+	    
+    </table>
+    <br />
+    </form>
+    
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initAutocomplete&libraries=places&v=weekly"
+      defer
+    ></script>
+    
 {% endblock %}
