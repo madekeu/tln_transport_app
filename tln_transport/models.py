@@ -7,6 +7,8 @@ Created on 14 jan. 2026
 
 from django.db import models
 from django.template.defaultfilters import default
+from pip._vendor.rich.themes import DEFAULT
+from timeit import default_number
 
 class Utilisateurs(models.Model):
     nom = models.CharField(max_length=30)
@@ -31,3 +33,4 @@ class DevisTmp(models.Model):
     dateCreation       = models.DateField()
     optChargDecharg    = models.IntegerField(1)
     optTransport       = models.IntegerField(1)
+    optFourniture      = models.IntegerField(1)

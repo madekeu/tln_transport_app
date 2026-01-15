@@ -2,30 +2,122 @@
 
 {% block title %}Accueil{% endblock %}
 {% block content_droit %}
-	<br /><h1>Simulez votre démenagement</h1>
 	
-	<form class="prose flex flex--column" action="DevisTmp" method="get">
-	    {% csrf_token %}
-	    {% if error %}
-	    <p class='error'>{{ error }}</p>
-	    {% endif %}
-	    {{ form.as_p }}
-	    <table>
-	    <tr>
-	    	<td>
-	    	    
-    			
-    
-	    	</td>
-	    </tr>
+	<div class="devis-box">
+	<h2>Simulez votre démenagement</h2>
+		<form action="DevisTmp" method="get">
+		    {% csrf_token %}
+		    {% if error %}
+		    <p class='error'>{{ error }}</p>
+		    {% endif %}
+		    {{ form.as_p }}
+		    <table>
+	        <tr>
+	            <td>
+	            	<h4>Départ : </h4>
+	            </td>
+	            <td>
+	            	
+	            	<input type="text" id="adresseDepart" value=" " name = "adresseDepart"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Arrivée : </h4>
+	            </td>
+	            <td>
+	            	<input type="text" id="adresseDestination" value=" " name = "adresseDepart"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Type d'habitation : </h4>
+	            </td>
+	            <td>
+	            	<input type="text" id="TypeHabitation" value=" " name = "TypeHabitation"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Superficie (m2): </h4>
+	            </td>
+	            <td>
+	            	<input type="number" id="superficie" value=" " name = "superficie"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Nombre de pièce(s): </h4>
+	            </td>
+	            <td>
+	            	<input type="number" id="nbrPieces" value=" " name = "nbrPieces"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Accéssibilité : </h4>
+	            </td>
+	            <td>
+	            	<input type="text" id="accessibilite" value=" " name = "accessibilite"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Date souhaitée : </h4>
+	            </td>
+	            <td>
+	            	<input type="date" id="dateSouhaite" value=" " name = "dateSouhaite"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Option(s) souhaitée(s) : </h4>
+	            </td>
+	            <td>
+	            	<table>
+	            	    <tr>
+				            <td>
+				            	Chargement / Déchargement :
+				            </td>
+				            <td>
+				            	<input type="checkbox" id="optChargDecharg" value="1" name = "optChargDecharg"  size="20" checked />
+				            </td>
+			            </tr>
+			            <tr>
+				            <td>
+				            	Transport :
+				            </td>
+				            <td>
+				            	<input type="checkbox" id="optTransport" value=" " name = "optTransport"  size="20"/>
+				            </td>
+			            </tr>
+			            <tr>
+				            <td>
+				            	Fournitures (Cartons etc...) :
+				            </td>
+				            <td>
+				            	<input type="checkbox" id="optFourniture" value=" " name = "optFourniture"  size="20"/>
+				            </td>
+			            </tr>
+			        </table>
+		      </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            	<h4>Adresse Email : </h4>
+	            </td>
+	            <td>
+	            	<input type="email" id="dateSouhaite" value=" " name = "dateSouhaite"  size="20"/>
+	            </td>
+	        </tr>
+	        <tr>
+	        	<td></td>
+	        	<td><input type="submit" value="Gener le devis" /></td>
+	        </tr>
+	    </table>
+	    <br />
+	    </form>
 	    
-    </table>
-    <br />
-    </form>
-    
-    <script
-      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB41DRUbKWJHPxaFjMAwdrzWzbVKartNGg&callback=initAutocomplete&libraries=places&v=weekly"
-      defer
-    ></script>
+	 </div>
     
 {% endblock %}
