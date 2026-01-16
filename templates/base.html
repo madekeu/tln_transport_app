@@ -5,7 +5,42 @@
         <meta charset="utf-8">
         <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
         <title> TLN Transport - {% block title %} Bienvenue {% endblock %} </title>
-                
+        
+        <script type="text/javaScript">
+ 
+	        function AdresseAutoCompletion(adress, suggesion){
+	        	
+	        	const input = document.getElementById(adress);
+				const suggestions = document.getElementById(suggesion);
+				
+				input.addEventListener("input", async () => {
+				    const query = input.value;					    
+				    if (query.length < 3) {
+				        suggestions.innerHTML = "";
+				        return;
+				    }
+				    
+				    const response = await fetch(
+					        `https://api-adresse.data.gouv.fr/search/?q=${query}&limit=5`
+					    );
+				    const data = await response.json();
+					
+				    suggestions.innerHTML = "";
+				    data.features.forEach(feature => {
+				        const li = document.createElement("li");
+				        li.textContent = feature.properties.label;
+				        li.onclick = () => {
+				            input.value = feature.properties.label;
+				            suggestions.innerHTML = "";
+				        };
+				        suggestions.appendChild(li);
+				    });
+				});
+	 
+	        } 
+ 
+      </script>
+                  
         <style>
             html{
 				background-color: 	#C0C0C0;
@@ -198,7 +233,7 @@
 		  border: 2px solid black;
 		  border-radius: 8px;
 		  background-color: #f7f5e7;
-  		  color: white;
+  		  color: black;
 		}
 		input[type=number] {
 		  border: 2px solid black;
@@ -233,6 +268,25 @@
             font-weight: 100;
             text-shadow: 10px 10px 5px blue;
         }
+        
+        input {
+		     padding: 5px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border: 1px solid #ccc;
+        }
+        
+        li {
+            padding: 1px;
+            cursor: pointer;
+        }
+        li:hover {
+            background-color: #eee;
+        }
+        
 	</style>
 	
     </head>
@@ -251,9 +305,9 @@
 							            <ul>
 							                <li><a href="#">Qui sommes nous ?</a></li>
 							                <li>
-							                    <a href="accueil">Devis/Tarif</a>
+							                    <a href="#">Devis/Tarif</a>
 							                    <ul class='children'>
-							                        <li><a href="#">Réaliser un Devis</a></li>
+							                        <li><a href="accueil">Réaliser un Devis</a></li>
 							                        <li><a href="#">Formule Standard</a></li>
 							                        <li><a href="#">Formule Stabndard Plus</a></li>
 							                        <li><a href="#">Formule Premium</a></li>
@@ -277,7 +331,7 @@
 	 					</td>
 	 			</table>		 			 
 					
-				{% block entete 	 %} {% endblock %}
+				{% block entete %} {% endblock %}
 				        
 	 		</div>
 		</center>

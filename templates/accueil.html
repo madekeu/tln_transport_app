@@ -23,12 +23,24 @@
         <tr>
             <td>
             	<h4>Départ : </h4>
-            	<input type="text" id="adresseDepart" value=" " name = "adresseDepart"  size="20"/>
-            	
+            	<input type="text" id="adresseDepart" placeholder="Commencez à saisir une adresse de départ" name = "adresseDepart" >
+				<ul id="suggestions"></ul>	
+				
+				<script type="text/javascript">
+				      // Ici on apelle la fonction
+				      AdresseAutoCompletion("adresseDepart", "suggestions");
+			    </script>
+				
             </td>
             <td>
                 <h4>Arrivée : </h4>
-            	<input type="text" id="adresseDestination" value=" " name = "adresseDepart"  size="20"/>
+            	<input type="text" id="adresseDestination" placeholder="Commencez à saisir une adresse de destination" name = "adresseDestination" >
+				<ul id="suggestions1"></ul>	
+				
+				<script type="text/javascript">
+				      // Ici on apelle la fonction
+				      AdresseAutoCompletion("adresseDestination", "suggestions1");
+			    </script>					
             </td>
         </tr>
         <tr>
