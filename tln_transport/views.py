@@ -7,8 +7,10 @@ from django.db.models import Count
 from datetime import datetime
 from _ast import Try
 from tln_transport.models import Utilisateurs
+from tln_transport.models import DevisTmp
 from tln_transport.forms import LoginForm
 from tln_transport.forms import Utilisateurs
+from tln_transport.forms import DevisTmpForm
 
 ##################################################################
 #    Fonction permetant de se connecter à l'espace abonnés       #

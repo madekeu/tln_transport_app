@@ -30,7 +30,8 @@ class DevisTmp(models.Model):
     dateCreation       = models.DateField()
     optChargDecharg    = models.IntegerField(1)
     optTransport       = models.IntegerField(1)
-    optFourniture      = models.IntegerField(1)
+    optFourniture      = models.IntegerField(1)    
+    distCalc           = models.FloatField
     
 class RefTarifs(models.Model):
     distanceMin      = models.IntegerField(10)
