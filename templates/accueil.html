@@ -8,13 +8,12 @@
 	  height="70px"
 	  behavior="alternate"
 	  class="outlined">
-	  <marquee behavior="alternate"><h4>TLN Transport , "Vos affaires, notre priorité"</h4></marquee>
+	  <marquee behavior="alternate"><bdo >"Votre charge, notre responsabilité"</bdo></marquee>
 	</marquee>
 {% endblock %}
 {% block content_droit %}
-	
 	<h1>Simulez votre démenagement</h1>
-	<form action="DevisTmp" method="get" >
+	<form action="devisTmp" method="get" id="devisTmpForm">
 	    {% csrf_token %}
 	    {% if error %}
 	    <p class='error'>{{ error }}</p>
@@ -71,7 +70,7 @@
 			            	Chargement / Déchargement :
 			            </td>
 			            <td>
-			            	<input type="checkbox" id="optChargDecharg" value="1" name = "optChargDecharg"  size="20" checked />
+			            	<input type="checkbox" id="optChargDecharg" name = "optChargDecharg"  size="20" checked />
 			            </td>
 		            </tr>
 		            <tr>
@@ -79,7 +78,7 @@
 			            	Transport :
 			            </td>
 			            <td>
-			            	<input type="checkbox" id="optTransport" value=" " name = "optTransport"  size="20"/>
+			            	<input type="checkbox" id="optTransport" name = "optTransport"  size="20"/>
 			            </td>
 		            </tr>
 		            <tr>
@@ -87,7 +86,7 @@
 			            	Fournitures (Cartons etc...) :
 			            </td>
 			            <td>
-			            	<input type="checkbox" id="optFourniture" value=" " name = "optFourniture"  size="20"/>
+			            	<input type="checkbox" id="optFourniture" name = "optFourniture"  size="20"/>
 			            </td>
 		            </tr>
 		        </table>
@@ -99,5 +98,4 @@
     </table>
     <br />
     </form>
-    
 {% endblock %}
