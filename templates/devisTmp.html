@@ -3,20 +3,115 @@
 {% block title %}Devis{% endblock %}
 
 {% block content_droit %}
-	<center>
-		<h1>Devis de votre démenagement</h1>
-	</center>		
-	<br />email              : {{email}}
-    <br />adresseDepart      : {{adresseDepart}}
-    <br />adresseDestination : {{adresseDestination}}
-    <br />Distance : {{distance_km}} Km    
-     <br />Type d'habitation         : {{TypeHabitation}}
-    <br />superficie         : {{superficie}} m2
-    <br />nbrPieces          : {{nbrPieces}}
-    <br />accessibilite      : {{accessibilite}}
-    <br />dateSouhaite       : {{dateSouhaite}}
-    <br />optChargDecharg    : {{optChargDecharg}}
-    <br />optTransport       : {{optTransport}}
-    <br />optFourniture      : {{optFourniture}}
+		
+	<table >
+		<th colspan='2'> 
+			<h1>Résultat de la simulation</h1> 
+		</th>
+		<tr>
+			<td>
+				email :
+			</td>
+			<td>
+				{{email}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				adresseDepart :
+			</td>
+			<td>
+				{{adresseDepart}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				adresseDestination :
+			</td>
+			<td>
+				{{adresseDestination}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				Distance :
+			</td>
+			<td>
+				{{distance_km}} Km
+			</td>
+		</tr>
+		<tr>
+			<td>
+				Type d'habitation :
+			</td>
+			<td>
+				{{TypeHabitation}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				superficie :
+			</td>
+			<td>
+				{{superficie}} m2
+			</td>
+		</tr>
+		<tr>
+			<td>
+				nbrPieces :
+			</td>
+			<td>
+				{{nbrPieces}} Pièce()s
+			</td>
+		</tr>
+		<tr>
+			<td>
+				accessibilite :
+			</td>
+			<td>
+				{{accessibilite}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				dateSouhaite :
+			</td>
+			<td>
+				{{dateSouhaite}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				optChargDecharg :
+			</td>
+			<td>
+				{{optChargDecharg}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				optTransport :
+			</td>
+			<td>
+				{{optTransport}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				optFourniture :
+			</td>
+			<td>
+				{{optFourniture}}
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<h2>Tarif estimé : </h2>
+			</td>
+			<td>
+				<h2>Pas encore calculé </h2>
+			</td>
+		</tr>
+	</table>	
 
 {% endblock %}

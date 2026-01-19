@@ -100,7 +100,7 @@ def devisTmp(request):
     adresseDepart=request.GET['adresseDepart']
     adresseDestination=request.GET['adresseDestination']    
     distance_km = round(distance_between_addresses(adresseDepart, adresseDestination),3)
-    TypeHabitation=request.GET['TypeHabitation']
+    TypeHabitation=request.GET['typeHabitation']
     superficie=request.GET['superficie']
     nbrPieces=request.GET['nbrPieces']    
     accessibilite=request.GET['accessibilite']
