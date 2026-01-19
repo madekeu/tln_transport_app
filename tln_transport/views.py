@@ -11,10 +11,14 @@ from datetime import datetime
 from _ast import Try
 from tln_transport.models import Utilisateurs
 from tln_transport.models import DevisTmp
+from tln_transport.models import Admin
+from tln_transport.models import Validateurs
 from tln_transport.forms import LoginForm
 from tln_transport.forms import Utilisateurs
 from tln_transport.forms import DevisTmpForm
 from tln_transport.forms import LoginForm
+from tln_transport.forms import AdminProfileForm
+from tln_transport.forms import ValidateurProfileForm
 
 ##################################################################
 #    Fonction permetant de se connecter à l'espace abonnés       #
@@ -115,6 +119,96 @@ def accueil(request):
     return render(request, 'accueil.html',
                   { 'error': error ,
                     'page': page,} )
+ 
+ ##################################################################
+#    Fonction permetant de restituer l'utilisateur connecté      #
+#    --Renvoie l'ensemble de champs de la table utilisateur      #
+##################################################################
+def get_logged_user_from_request(request):
+    if 'logged_user_id' in request.session:
+        logged_user_id = request.session['logged_user_id']
+        #on cherche un admin
+        if len(Admin.objects.filter(id=logged_user_id)) == 1:
+            return Admin.objects.get(id=logged_user_id)
+        #On cherche un validateur
+        elif len(Validateurs.objects.filter(id=logged_user_id)) == 1:
+            return Validateurs.objects.get(id=logged_user_id)
+        #Si on a rien trouvé
+        else:
+            return None
+    else:
+        return None
+
+##################################################################
+#Fonction permetant d'afficher la page d'accueil                 #
+##################################################################
+def accueilAbonnes(request, logged_user):
+        
+    return render(request, 'espaceAbonne.html',
+                  {'logged_user': logged_user})
+
+##################################################################
+#Fonction permetant la gestion des utilisateurs                  #
+#    --Consultation de l'ensemble des utilisateurs               #
+#    --Modification d'un utilisateur                             #
+#    --Suppression d'un utilisateur                              #
+#    --Ajout d'un utilisateur                                    #
+##################################################################
+def gestionUtilisateurs(request, logged_user):
+            
+    adminUsers = Admin.objects.all()
+    validateurUsers = Validateurs.objects.all()
+        
+    #Affiche l'ensemble d'utilisateurs
+    return render(request, 'gestionUtilisateurs.html',
+                            {'adminUsers': adminUsers,
+                            'validateurUsers': validateurUsers,
+                            'logged_user': logged_user})
+
+       
+##################################################################
+#Fonction permetant de gérer l'espace abonnée                    # 
+#    --Consultation de l'ensemble des utilisateurs               #
+#    --Modification d'un utilisateur                             #
+#    --Suppression d'un utilisateur                              #
+#    --Ajout d'un utilisateur                                    #
+##################################################################
+def espaceAbonne(request):
+    
+    logged_user = get_logged_user_from_request(request)    
+    
+    if logged_user:
+        
+        #gestion de l'accés à l'espace abonnés
+        if len(request.GET) > 0 and 'page' in request.GET:
+            
+            #Accés à la page d'accueil de l'espace abonnés
+            if request.GET['page']=='accueil':
+                
+                #Affiche la page d'accueil
+                return accueilAbonnes(request, logged_user)
+            
+            #Accés à la gestion des utilisateurs
+            elif request.GET['page']=='gestionUtilisateurs':
+                
+                #Affiche la gestion de gestion utilisateurs
+                return gestionUtilisateurs(request, logged_user)
+                    
+            else:
+                error = ' Vous devez vous connecter.'
+                form = LoginForm()
+                return render(request, 'login.html',
+                              {'error': error,
+                              'form': form})
+        else:
+            error = ' Vous devez vous connecter.'
+            return render(request, 'login.html',
+                          {'error': error})
+    else:
+        
+        error = ' Erreur de connexion'
+        return render(request, 'login.html',
+                      {'error': error})
     
 ##################################################################
 #    Fonction permetant d'afficher le Devis calculé             #
