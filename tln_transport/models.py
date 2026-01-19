@@ -18,6 +18,12 @@ class Utilisateurs(models.Model):
     friends = models.ManyToManyField('self')
     titre = 'generic'
 
+class Admin(Utilisateurs):
+    titre ='Admin'
+    
+class Validateurs(Utilisateurs):
+    titre='Validateur'
+
 class DevisTmp(models.Model):
     #email              = models.ForeignKey('Utilisateurs', on_delete=models.CASCADE)
     email              = models.EmailField()

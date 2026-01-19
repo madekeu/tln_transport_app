@@ -12,4 +12,5 @@ urlpatterns = [
     path('accueil', accueil),
     path('devisTmp', devisTmp),
     path('login', login),
+    path('espaceAbonne', espaceAbonne),
 ]
