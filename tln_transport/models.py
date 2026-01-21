@@ -51,4 +51,4 @@ class RefTarifs(models.Model):
     optChargDecharg    = models.IntegerField(1)
     optTransport       = models.IntegerField(1)
     optFourniture      = models.IntegerField(1)
-    tarif              = models.FloatField
+    tarif              = models.FloatField()

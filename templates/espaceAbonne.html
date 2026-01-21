@@ -1,7 +1,137 @@
-{% extends "accueil.html" %}
+{% extends "baseAbonnes.html" %}
 
 {% block title %}Espace Abonnés{% endblock %}
 
-{% block content_gauche %}{% endblock %}
+{% block content_gauche %}
+    <table>
+    <tr>
+        <td>
+        <img src="./static/img/profile.png" alt="" width="55"  height="55" />
+        </td>
+        <td>
+        <p>{{logged_user.prenom}} <b> {{logged_user.nom}}</b> </p>
+        <p>{{logged_user.email}} </p>
+        <p>{{logged_user.titre}} </p>
+        </td>
+    </tr>
+</table>
+<a href='login'><b>Se deconnecter</b></a>
+<br />
+<button>
+    <a href="/espaceAbonne?page=accueil">Tableau de bord</a>
+</button>
+<button>
+    <a href="#">Gestion Utilisateurs</a>
+</button>
+<button>
+        <a href="/espaceAbonne?page=gestionTarifs">Gestion Tarifs</a>
+</button>
+<button >
+        <a href="#">Validation Devis</a>
+</button>
+<button>
+        <a href="#">Planning</a>
+</button>
+{% endblock %}
 
-{% block content_droit %}{% endblock %}
+{% block content_droit %}
+	{% if page == 'gestionTarifs' %}
+      <center><h1>Gestion des Tarifs</h1></center>
+      
+      {% if refTarifs.count > 0 %}      
+      	<section class="tableau">
+        <header class="tete">
+		    <div class="cellule">distance</div>
+		    <div class="cellule">TypeHabitation</div>
+		    <div class="cellule">superficie</div>
+		    <div class="cellule">nbrPieces</div>
+		    <div class="cellule">accessibilite</div>
+		    <div class="cellule">____Options____</div>
+		    <div class="cellule">tarif</div>
+		    <div class="cellule">dateCreation</div>
+		    <div class="cellule">Modifier</div>
+    		<div class="cellule">Supprimer</div>
+		 </header>		 
+		 {% for tarifs in refTarifs %}
+			<div class="corp">
+			    <div class="ligne">
+			      <div class="cellule">{{ tarifs.distanceMin }} - {{ tarifs.distanceMax }}</div>
+			      <div class="cellule">{{ tarifs.TypeHabitation }}</div>
+			      <div class="cellule">{{ tarifs.superficie }}</div>
+			      <div class="cellule">{{ tarifs.nbrPieces }}</div>
+			      <div class="cellule">{{ tarifs.accessibilite }}</div>
+			      <div class="cellule">
+			      	<tableau>
+			      		<tr>
+			      			<td>
+			      				Charg. / Dech :
+			      			</td>
+			      			<td>
+			      				{{ tarifs.optChargDecharg }}
+			      			</td>
+			      		</tr>
+			      		<tr>
+			      			<td>
+			      				Transport     :
+			      			</td>
+			      			<td>
+			      				{{ tarifs.optTransport }}
+			      			</td>
+			      		</tr>
+			      		<tr>
+			      			<td>
+			      				Fourniture     :
+			      			</td>
+			      			<td>
+			      				{{ tarifs.optFourniture }}
+			      			</td>
+			      		</tr>
+			      	</tableau>
+			      </div>
+			      <div class="cellule">{{ tarifs.tarif }}</div>
+			      <div class="cellule">{{ tarifs.dateCreation }}</div>			      
+			      <div class="cellule"><a href = "#" ><img id="logoLeft" src="./static/img/modif.jpg" alt="" width="25"height="25" /></a></div>
+			      <div class="cellule"><a href = "#" ><img id="logoLeft" src="./static/img/supprimer.png" alt="" width="25"height="25" /></a></div>
+			    </div>
+			  </div>			
+		 {% endfor %}
+			
+		<footer class="pied">
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		    <div class="cellule"></div>
+		  </footer>
+		</section>
+		 
+  {% endif %}
+      
+      <table>
+      	<tr>
+      		<td>
+      			<button>Ajouter un tarif</button>
+      		</td>
+      	</tr>
+      </table>
+      
+  {% endif %}
+  {% if page == 'accueil' %}
+      <center><h1>Tableau de bord</h1></center>
+  {% endif %}	
+  {% if page == 'gestionUtilisateurs' %}
+      <center><h1>Gestion Utilisateurs</h1></center>
+  {% endif %}
+  {% if page == 'validation' %}
+      <center><h1>Validation</h1></center>
+  {% endif %}
+  {% if page == 'planning' %}
+      <center><h1>Planning</h1></center>
+  {% endif %}	
+
+{% endblock %}
