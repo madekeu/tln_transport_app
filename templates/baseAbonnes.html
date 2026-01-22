@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+<html lang-"fr">
+    <head>
+        <meta charset="utf-8">
+        {% load static %}
+        <link rel="stylesheet" href= "/static/css/styleAbonnes.css" />
+        <title> TLN Transport - {% block title %} Bienvenue {% endblock %} </title>
+        
+        <script type="text/javaScript">
+ 
+	        function AdresseAutoCompletion(adress, suggesion){
+	        	
+	        	const input = document.getElementById(adress);
+				const suggestions = document.getElementById(suggesion);
+				
+				input.addEventListener("input", async () => {
+				    const query = input.value;					    
+				    if (query.length < 3) {
+				        suggestions.innerHTML = "";
+				        return;
+				    }
+				    
+				    const response = await fetch(
+					        `https://api-adresse.data.gouv.fr/search/?q=${query}&limit=5`
+					    );
+				    const data = await response.json();
+					
+				    suggestions.innerHTML = "";
+				    data.features.forEach(feature => {
+				        const li = document.createElement("li");
+				        li.textContent = feature.properties.label;
+				        li.onclick = () => {
+				            input.value = feature.properties.label;
+				            suggestions.innerHTML = "";
+				        };
+				        suggestions.appendChild(li);
+				    });
+				});
+	 
+	        } 
+     </script>
+     <script type="text/javaScript">
+	     // Convertit une adresse en coordonnées GPS
+	        async function geocoder(adresse) {
+	            const response = await fetch(
+	                `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(adresse)}&limit=1`
+	            );
+	            const data = await response.json();
+
+	            if (!data.features.length) {
+	                throw new Error("Adresse introuvable");
+	            }
+
+	            const coords = data.features[0].geometry.coordinates;
+	            return { lon: coords[0], lat: coords[1] };
+	        }
+
+	        // Formule de Haversine
+	        function haversine(lat1, lon1, lat2, lon2) {
+	            const R = 6371; // Rayon de la Terre en km
+	            const dLat = (lat2 - lat1) * Math.PI / 180;
+	            const dLon = (lon2 - lon1) * Math.PI / 180;
+
+	            const a =
+	                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+	                Math.cos(lat1 * Math.PI / 180) *
+	                Math.cos(lat2 * Math.PI / 180) *
+	                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+	            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+	            return R * c;
+	        }
+
+	        async function calculerDistance(adress1, adresse2, idChamp) {
+	        	alerte("adress1  : "+adress1);
+	        	alerte("adress1  : "+adress2);
+	        	alerte("adress1  : "+idChamp);
+	            try {
+	                const adr1 = document.getElementById(adress1).value;
+	                const adr2 = document.getElementById(adresse2).value;
+
+	                const p1 = await geocoder(adr1);
+	                const p2 = await geocoder(adr2);
+
+	                const distance = haversine(p1.lat, p1.lon, p2.lat, p2.lon);
+                    
+	                const distanceFixe = ${distance.toFixed(2);
+	                
+	                document.getElementById(idChamp).innerText =
+	                    `Distance : ${distance.toFixed(2)} km`;
+	                }
+	            } catch (e) {
+	            	document.getElementById(idChamp).innerText = e.message;
+	            }
+	        }
+      </script>                  
+        	
+    </head>
+    <body>     
+    	<center>
+	 		<div id="entete">
+	 			<table>
+	 				<tr>
+	 					<td>
+	 						<img id="logoLeft" src={% static 'img/logo_reduit.jpg' %} alt="" width="85"height="65" />
+	 					</td>
+	 					<td>	 					
+		 					<div class="navbar">
+							    <nav class="main-navigation">
+							        <div class="nav-menu">
+							            <ul>
+							                <li><a href="#">Qui sommes nous ?</a></li>
+							                <li>
+							                    <a href="#">Devis/Tarif</a>
+							                    <ul class='children'>
+							                        <li><a href="accueil">Réaliser un Devis</a></li>
+							                        <li><a href="#">Formule Standard</a></li>
+							                        <li><a href="#">Formule Stabndard Plus</a></li>
+							                        <li><a href="#">Formule Premium</a></li>
+							                        <li><a href="#">Formule Premium Plus</a></li>
+							                    </ul>
+							                </li>
+							                <li><a href="#">Galerie</a></li>
+							                <li><a href="#">Témoignages</a></li>							                
+							                <li>
+							                    <a href="#">Nous Contacter</a>
+							                    <ul class='children'>
+							                        <li><a href="#">Via le formulaire</a></li>
+							                    </ul>
+							                </li>
+							                <li><a href="login">Se connecter</a></li>
+							            </ul>
+							        </div>
+							    </nav><!-- #site-navigation -->
+							</div><!-- #navbar -->
+	 					
+	 					</td>
+	 			</table>		 			 
+					
+				{% block entete %} {% endblock %}
+				        
+	 		</div>
+		</center>
+			<div id="contenuGlobal">
+				<div id="contenu-gauche1">
+				    {% block content_gauche %}{% endblock %}
+				</div>
+				<div id="contenu-droit1">
+					{% block content_droit %}  {% endblock %}		           
+						
+				</div>
+			</div>
+		<center>
+			<div id="piedpage">
+				{% block piedPage %}{% endblock %} <br />
+				@copyrights Ulrich Thibaut MOUKOUMBI MADEKE
+			</div>
+		</center>				
+	</body>
+</html>
